@@ -6,7 +6,7 @@
 	import TableRow from '../components/TableRow.svelte';
 
 	const { prefix, folders, objects } = data;
-	let folderCount = folders[0].name === '..' ? folders.length - 1 : folders.length;
+	let folderCount = folders[0]?.name === '..' ? folders.length - 1 : folders.length;
 	let breadcrumbParts = prefix.split('/').slice(0, -1);
 </script>
 
@@ -57,10 +57,8 @@
 			{/if}
 
 			{#if breadcrumbParts.length > 0}
-				<div
-					class="flex items-center justify-start gap-2 p-4 bg-neutral-800 rounded-xl mb-4"
-				>
-					<a href="/?prefix=" class="link" data-sveltekit-reload>
+				<div class="flex items-center justify-start gap-2 p-4 bg-neutral-800 rounded-xl mb-4">
+					<a href="/?prefix=" aria-label="Downloads home" class="link" data-sveltekit-reload>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
 							fill="none"
@@ -96,7 +94,7 @@
 			{/if}
 
 			<div class="text-neutral-400 mb-4 text-center">
-				{#if folders.length > 1}
+				{#if folderCount > 0}
 					<span class="font-mono">
 						{new Intl.NumberFormat().format(folderCount)}
 					</span>
@@ -156,7 +154,7 @@
 										{folder.name}
 									</a>
 								</td>
-								<td />
+								<td></td>
 							</TableRow>
 						{/each}
 

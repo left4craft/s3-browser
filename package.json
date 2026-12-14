@@ -5,29 +5,30 @@
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
+		"test": "vite build && node --test tests/worker.test.mjs",
 		"preview": "vite preview",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json --watch",
-		"lint": "prettier --plugin-search-dir . --check . && eslint .",
-		"format": "prettier --plugin-search-dir . --write ."
+		"lint": "prettier --check . && eslint .",
+		"format": "prettier --write ."
 	},
 	"devDependencies": {
-		"@sveltejs/kit": "^1.5.0",
+		"@sveltejs/kit": "^2.65.2",
+		"@sveltejs/vite-plugin-svelte": "^5.1.0",
 		"@xmldom/xmldom": "^0.9.11",
 		"autoprefixer": "^10.4.7",
 		"eslint": "^8.28.0",
 		"eslint-config-prettier": "^8.5.0",
-		"eslint-plugin-svelte3": "^4.0.0",
+		"eslint-plugin-svelte": "^2.46.1",
 		"postcss": "^8.4.14",
 		"postcss-load-config": "^4.0.1",
-		"prettier": "^2.8.0",
-		"prettier-plugin-svelte": "^2.8.1",
-		"svelte": "^3.54.0",
-		"svelte-check": "^3.0.1",
-		"svelte-preprocess": "^4.10.7",
+		"prettier": "^3.5.0",
+		"prettier-plugin-svelte": "^3.4.0",
+		"svelte": "^5.40.0",
+		"svelte-check": "^4.0.0",
 		"tailwindcss": "^3.1.5",
-		"typescript": "^4.9.5",
-		"vite": "^4.2.0"
+		"typescript": "^5.3.3",
+		"vite": "^6.4.0"
 	},
 	"type": "module",
 	"dependencies": {
