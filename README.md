@@ -1,38 +1,27 @@
-# create-svelte
+# Left4Craft Downloads
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/master/packages/create-svelte).
+The Cloudflare Worker renders the archive at [left4craft.download](https://left4craft.download/) with React 19. It lists a single S3 prefix at a time, follows continuation tokens, and links directly to the download CDN. Folder navigation and downloads work without JavaScript. React adds search within the current folder, the mobile menu, the animated header and the theme switcher.
 
-## Creating a project
+## Local development
 
-If you're seeing this, you've probably already done this step. Congrats!
+Use Node 24 and Bun. Install from the lockfile with `bun install --frozen-lockfile`.
 
-```bash
-# create a new project in the current directory
-npm create svelte@latest
+Copy `.env.example` to `.dev.vars` and fill in the two S3 credentials for local browsing. The bucket, region, endpoint and CDN are configured under `vars` in `wrangler.jsonc`. Start the local Worker with `bun run dev`. Credentials stay on the Worker.
 
-# create a new project in my-app
-npm create svelte@latest my-app
+## Checks
+
+Run these without S3 credentials.
+
+```sh
+bun run lint
+bun run check
+bun run test
 ```
 
-## Developing
+The test script runs a Wrangler dry run and loads the resulting Worker and static assets in Miniflare. It replaces outbound S3 requests with local XML fixtures. Use `bun run test` to run the package script through Node's test runner.
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Build and design
 
-```bash
-npm run dev
+Wrangler runs `npm run build` before bundling the Worker. Vite compiles Tailwind CSS 4 and the browser entry into `dist/`. The Worker uses Vite's manifest for the hashed stylesheet and script URLs. Cloudflare serves matching assets directly. The Worker handles `/` and returns 404 for unknown paths.
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```bash
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
+The [Ember Pixel design system](https://github.com/left4craft/design) is pinned to a Git revision in `package.json`. The theme, fonts, icons, archive scene and React components come from `@left4craft/ui`. To update the design system, change the revision, run `bun install` and commit the updated lockfile alongside the manifest.

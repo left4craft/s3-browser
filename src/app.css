@@ -1,10 +1,51 @@
-/* Write your global styles here, in PostCSS syntax */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source("./");
+@import "@left4craft/ui/tailwind.css";
 
-@layer components {
-	.link {
-		@apply text-primary hover:underline transition duration-300;
+.l4c-brand img {
+	image-rendering: pixelated;
+}
+
+.l4c-crumbs span {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.l4c-table td:first-child {
+	padding-block: 0;
+}
+
+.l4c-table .entry {
+	padding-block: 14px;
+	color: inherit;
+}
+
+.l4c-table .entry:hover {
+	color: var(--l4c-accent);
+}
+
+@media (max-width: 480px) {
+	.l4c-header nav {
+		gap: 4px;
+	}
+
+	.l4c-header .l4c-brand {
+		font-size: 17px;
+	}
+
+	.l4c-panel {
+		padding: 16px;
+	}
+
+	.l4c-table :is(td, th) {
+		padding-inline: 8px;
+		min-width: 0;
+	}
+}
+
+@media (scripting: none) {
+	.l4c-header button,
+	.l4c-search,
+	.l4c-feedback button {
+		display: none;
 	}
 }

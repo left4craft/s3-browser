@@ -1,0 +1,7 @@
+{
+	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+	"files": { "includes": ["src/**", "tests/**", "*.ts", "*.json", "*.jsonc"] },
+	"css": { "parser": { "tailwindDirectives": true } },
+	"formatter": { "lineWidth": 100 },
+	"javascript": { "formatter": { "quoteStyle": "single", "trailingCommas": "none" } }
+}

@@ -2,38 +2,36 @@
 	"name": "s3-browser",
 	"version": "0.0.1",
 	"private": true,
-	"scripts": {
-		"dev": "vite dev",
-		"build": "vite build",
-		"test": "vite build && node --test tests/worker.test.mjs",
-		"preview": "vite preview",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json --watch",
-		"lint": "prettier --check . && eslint .",
-		"format": "prettier --write ."
-	},
-	"devDependencies": {
-		"@sveltejs/kit": "^2.65.2",
-		"@sveltejs/vite-plugin-svelte": "^5.1.0",
-		"@xmldom/xmldom": "^0.9.11",
-		"autoprefixer": "^10.4.7",
-		"eslint": "^8.28.0",
-		"eslint-config-prettier": "^8.5.0",
-		"eslint-plugin-svelte": "^2.46.1",
-		"postcss": "^8.4.14",
-		"postcss-load-config": "^4.0.1",
-		"prettier": "^3.5.0",
-		"prettier-plugin-svelte": "^3.4.0",
-		"svelte": "^5.40.0",
-		"svelte-check": "^4.0.0",
-		"tailwindcss": "^3.1.5",
-		"typescript": "^5.3.3",
-		"vite": "^6.4.0"
-	},
 	"type": "module",
+	"scripts": {
+		"dev": "wrangler dev",
+		"build": "vite build",
+		"preview": "wrangler dev",
+		"test": "wrangler deploy --dry-run --outdir .wrangler/test && node --test tests/worker.test.mjs",
+		"check": "tsc --noEmit",
+		"check:watch": "tsc --noEmit --watch",
+		"lint": "biome check .",
+		"format": "biome check --write ."
+	},
 	"dependencies": {
 		"@aws-sdk/client-s3": "^3.1111.0",
-		"@sveltejs/adapter-cloudflare": "^7.2.9",
-		"file-size": "^1.0.0"
+		"@left4craft/ui": "github:left4craft/design#8fddaa8f034aba50309e2e2e3436a462bc5b4984209eb0c784097d5d39292ad2",
+		"@xmldom/xmldom": "^0.9.11",
+		"lucide-react": "^0.564.0",
+		"react": "^19.2.0",
+		"react-dom": "^19.2.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.11",
+		"@cloudflare/workers-types": "^5.20260811.1",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/node": "^24",
+		"@types/react": "^19",
+		"@types/react-dom": "^19",
+		"miniflare": "^5.20261208.1",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^5.9.3",
+		"vite": "^7.3.8",
+		"wrangler": "^4.173.1"
 	}
 }
