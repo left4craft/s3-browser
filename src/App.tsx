@@ -25,9 +25,9 @@ import { useEffect, useState } from 'react';
 import type { Listing } from './listing';
 
 const links = [
-	{ label: 'Website', href: 'https://www.left4craft.org/' },
-	{ label: 'Wiki', href: 'https://wiki.left4craft.org/' },
-	{ label: 'Status', href: 'https://status.left4craft.org/' }
+	{ label: 'Website', href: 'https://www.left4craft.com/' },
+	{ label: 'Wiki', href: 'https://wiki.left4craft.com/' },
+	{ label: 'Status', href: 'https://status.left4craft.com/' }
 ];
 
 function folderUrl(prefix: string) {
@@ -183,7 +183,7 @@ export function App({ listing }: { listing: Listing | null }) {
 					<p>Download past Left4Craft worlds or browse individual files.</p>
 					<a
 						className="inline-flex items-center gap-2 font-bold hover:underline"
-						href="https://wiki.left4craft.org/old-worlds/"
+						href="https://wiki.left4craft.com/old-worlds/"
 					>
 						<BookOpen size={18} aria-hidden /> Old worlds guide{' '}
 						<ArrowUpRight size={16} aria-hidden />
