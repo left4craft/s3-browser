@@ -14,24 +14,24 @@
 		"format": "biome check --write ."
 	},
 	"dependencies": {
-		"@aws-sdk/client-s3": "^3.1111.0",
+		"@aws-sdk/client-s3": "^3.1197.0",
 		"@left4craft/ui": "github:left4craft/design#8fddaa8f034aba50309e2e2e3436a462bc5b4984209eb0c784097d5d39292ad2",
-		"@xmldom/xmldom": "^0.9.11",
+		"@xmldom/xmldom": "^0.9.12",
 		"lucide-react": "^0.564.0",
-		"react": "^19.2.0",
-		"react-dom": "^19.2.0"
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.11",
-		"@cloudflare/workers-types": "^5.20260811.1",
+		"@biomejs/biome": "^2.6.12",
+		"@cloudflare/workers-types": "^5.20261217.1",
 		"@tailwindcss/vite": "^4.3.5",
-		"@types/node": "^24",
-		"@types/react": "^19",
-		"@types/react-dom": "^19",
-		"miniflare": "^5.20261208.1",
+		"@types/node": "^24.19.5",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"miniflare": "^5.20261217.1",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^5.9.3",
 		"vite": "^7.3.8",
-		"wrangler": "^4.173.1"
+		"wrangler": "^4.177.0"
 	}
 }
